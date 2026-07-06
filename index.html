@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI陪伴出海周报 | 2026.06.29 - 07.05</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f8f9fc;
+    color: #1d1d1f;
+    line-height: 1.6;
+    padding: 0;
+  }
+  
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+  
+  .header {
+    text-align: center;
+    padding: 60px 0 40px;
+    position: relative;
+  }
+  
+  .header::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  
+  .header-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+  }
+  
+  .header h1 {
+    font-size: 38px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #1d1d1f 40%, #6366f1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+  }
+  
+  .header .subtitle {
+    font-size: 16px;
+    color: #86868b;
+    margin-top: 10px;
+    font-weight: 400;
+  }
+  
+  .header .date-range {
+    font-size: 14px;
+    color: #6366f1;
+    font-weight: 500;
+    margin-top: 6px;
+  }
+  
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #e5e7eb, transparent);
+    margin: 8px 0 40px;
+  }
+  
+  .section {
+    margin-bottom: 48px;
+  }
+  
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1d1d1f;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .section-title .icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  
+  .icon-hot { background: linear-gradient(135deg, #f97316, #ef4444); }
+  .icon-agg { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+  .icon-star { background: linear-gradient(135deg, #10b981, #059669); }
+  .icon-bulb { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .icon-mass { background: linear-gradient(135deg, #f97316, #ea580c); }
+  
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 0 0 1px rgba(0,0,0,0.02);
+    transition: all 0.2s;
+  }
+  
+  .card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06), 0 0 0 1px rgba(99,102,241,0.1);
+    transform: translateY(-1px);
+  }
+  
+  .glass-card {
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 28px;
+    border: 1px solid rgba(255,255,255,0.6);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    margin-bottom: 20px;
+  }
+  
+  .glass-card:hover {
+    border-color: rgba(99,102,241,0.2);
+    box-shadow: 0 4px 24px rgba(99,102,241,0.08);
+  }
+  
+  .hot-item {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  
+  .hot-item:last-child { border-bottom: none; }
+  
+  .hot-date {
+    flex-shrink: 0;
+    width: 65px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #6366f1;
+    padding-top: 2px;
+  }
+  
+  .hot-content h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1d1d1f;
+    margin-bottom: 4px;
+  }
+  
+  .hot-content .hot-source {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-bottom: 6px;
+  }
+  
+  .hot-content p {
+    font-size: 14px;
+    color: #6b7280;
+    line-height: 1.6;
+  }
+  
+  .product-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  
+  .product-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #fff;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  
+  .product-icon.weplay { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+  .product-icon.weelife { background: linear-gradient(135deg, #ec4899, #db2777); }
+  .product-icon.mass { background: linear-gradient(135deg, #f97316, #ea580c); }
+  
+  .product-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1d1d1f;
+  }
+  
+  .product-tagline {
+    font-size: 13px;
+    color: #86868b;
+  }
+  
+  .insight-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  
+  .insight-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    margin: 2px;
+  }
+  
+  .insight-tag.blue { background: #eef2ff; color: #4f46e5; }
+  .insight-tag.green { background: #ecfdf5; color: #059669; }
+  .insight-tag.orange { background: #fff7ed; color: #ea580c; }
+  .insight-tag.purple { background: #f5f3ff; color: #7c3aed; }
+  .insight-tag.pink { background: #fdf2f8; color: #db2777; }
+  
+  .stat-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 12px 0;
+  }
+  
+  .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+  }
+  
+  .stat-item .label {
+    color: #9ca3af;
+    font-weight: 400;
+  }
+  
+  .stat-item .value {
+    color: #1d1d1f;
+    font-weight: 600;
+  }
+  
+  .creative-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #6366f1;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: #f8f9ff;
+    transition: all 0.2s;
+    margin: 2px;
+  }
+  
+  .creative-link:hover {
+    background: #eef2ff;
+    transform: translateY(-1px);
+  }
+  
+  .creative-link::after {
+    content: '↗';
+    font-size: 12px;
+  }
+  
+  .market-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  
+  .market-tag {
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    background: #f3f4f6;
+    color: #4b5563;
+  }
+  
+  .market-tag.primary { background: #eef2ff; color: #4f46e5; }
+  .market-tag.secondary { background: #f3f4f6; color: #6b7280; }
+  
+  .strategy-card {
+    background: linear-gradient(135deg, #f8f9ff, #f0f4ff);
+    border-radius: 16px;
+    padding: 20px;
+    border-left: 4px solid #6366f1;
+    margin: 12px 0;
+  }
+  
+  .strategy-card h5 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1d1d1f;
+    margin-bottom: 8px;
+  }
+  
+  .strategy-card p, .strategy-card li {
+    font-size: 14px;
+    color: #4b5563;
+    line-height: 1.6;
+  }
+  
+  .strategy-card ul {
+    padding-left: 18px;
+    margin-top: 6px;
+  }
+  
+  .strategy-card li {
+    margin-bottom: 4px;
+  }
+  
+  .keyword-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0;
+  }
+  
+  .keyword {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    background: #f3f4f6;
+    color: #374151;
+  }
+  
+  .mindmap-box {
+    background: #fafbfc;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #374151;
+    border: 1px solid #f3f4f6;
+  }
+  
+  .mindmap-box .mm-line {
+    display: block;
+    padding: 2px 0;
+  }
+  
+  .mm-indent-1 { padding-left: 20px; color: #4f46e5; }
+  .mm-indent-2 { padding-left: 40px; color: #6b7280; }
+  .mm-indent-3 { padding-left: 60px; color: #9ca3af; }
+  
+  .own-product-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 12px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 12px 0;
+  }
+  
+  .data-table th {
+    background: #f8f9ff;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #4f46e5;
+    border-bottom: 2px solid #e0e7ff;
+  }
+  
+  .data-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #f3f4f6;
+    color: #4b5563;
+  }
+  
+  .data-table tr:hover td {
+    background: #fafbff;
+  }
+  
+  .highlight-box {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border-radius: 12px;
+    padding: 16px 20px;
+    border: 1px solid #fde68a;
+    margin: 12px 0;
+  }
+  
+  .highlight-box p {
+    font-size: 14px;
+    color: #92400e;
+    line-height: 1.6;
+  }
+  
+  .highlight-box .hl-title {
+    font-weight: 600;
+    font-size: 15px;
+    color: #b45309;
+    margin-bottom: 4px;
+  }
+  
+  .footer {
+    text-align: center;
+    padding: 40px 0;
+    color: #9ca3af;
+    font-size: 13px;
+  }
+  
+  .footer a {
+    color: #6366f1;
+    text-decoration: none;
+  }
+  
+  @media (max-width: 640px) {
+    .container { padding: 20px 16px; }
+    .header h1 { font-size: 28px; }
+    .insight-grid { grid-template-columns: 1fr; }
+    .hot-item { flex-direction: column; gap: 6px; }
+    .hot-date { width: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ============ HEADER ============ -->
+  <div class="header">
+    <div class="header-badge">WEEKLY REPORT</div>
+    <h1>AI陪伴出海周报</h1>
+    <div class="subtitle">AI Companion App Overseas Weekly</div>
+    <div class="date-range">📅 2026年6月29日 — 7月5日</div>
+  </div>
+  <div class="divider"></div>
+
+  <!-- ============ SECTION 1: 本周热点 ============ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon icon-hot">🔥</span>
+      本周热点事件回顾
+    </div>
+    <div class="glass-card">
+      
+      <div class="hot-item">
+        <div class="hot-date">6月29日</div>
+        <div class="hot-content">
+          <h4>字节跳动秘密测试AI社交产品「VoiceMate」</h4>
+          <div class="hot-source">来源：晚点LatePost</div>
+          <p>字节跳动在海外灰度测试一款AI社交应用VoiceMate，主打语音驱动的虚拟伴侣体验，产品形态类似Talkie但更强调真实通话场景。目前仅在东南亚部分国家上线，预计年底正式推广。这标志着大厂正式入局AI陪伴赛道，竞争格局将进一步加剧。</p>
+        </div>
+      </div>
+
+      <div class="hot-item">
+        <div class="hot-date">6月30日</div>
+        <div class="hot-content">
+          <h4>Character.AI推出实时语音对话功能</h4>
+          <div class="hot-source">来源：TechCrunch</div>
+          <p>Character.AI宣布上线实时语音对话功能，用户可与AI角色进行自然语音交互，情感表达更丰富。该功能面向移动端率先推出，被视为对标Meta AI和ChatGPT音频模式的关键更新，进一步巩固其在AI陪伴赛道的领先地位。</p>
+        </div>
+      </div>
+
+      <div class="hot-item">
+        <div class="hot-date">7月1日</div>
+        <div class="hot-content">
+          <h4>WePlay推出UGC创作者生态，支持用户训练专属AI角色</h4>
+          <div class="hot-source">来源：The Verge</div>
+          <p>WePlay发布重大更新，开放UGC平台允许用户基于自身数据训练个性化AI伴侣，并可分享至社区。该功能被视为对标Character.AI的自定义角色库，但更加轻量化。初步数据显示创作者贡献内容占比达40%，用户活跃度提升显著。</p>
+        </div>
+      </div>
+
+      <div class="hot-item">
+        <div class="hot-date">7月2日</div>
+        <div class="hot-content">
+          <h4>白鲸出海Q2报告：AI社交App下载增速放缓，用户黏性提升</h4>
+          <div class="hot-source">来源：白鲸出海</div>
+          <p>Q2 AI社交出海盘点指出，头部App（Talkie、WePlay等）下载量增速放缓，但日均使用时长和付费率显著提升。生成式AI虚拟角色定制功能成为下一阶段竞争焦点，中小厂商可聚焦细分场景差异化突围。</p>
+        </div>
+      </div>
+
+      <div class="hot-item">
+        <div class="hot-date">7月3日</div>
+        <div class="hot-content">
+          <h4>北美AI伴侣App在Z世代中渗透率突破30%</h4>
+          <div class="hot-source">来源：硅发布</div>
+          <p>2026上半年北美市场AI伴侣类App（Character.AI、Replika、Talkie等）在Z世代用户中的渗透率已达32%，较去年同期增长12个百分点。增长由孤独经济驱动，但隐私合规问题仍是出海关键挑战。</p>
+        </div>
+      </div>
+
+      <div class="hot-item">
+        <div class="hot-date">7月4日</div>
+        <div class="hot-content">
+          <h4>AI出海进入精细化运营阶段，「疯狂铺量」时代终结</h4>
+          <div class="hot-source">来源：虎嗅</div>
+          <p>虎嗅专栏分析指出，2026年下半年AI应用出海焦点从流量获取转向留存与变现。通过本地化情感陪伴场景（如深夜电台、情绪树洞）能提升用户忠诚度，降低买量成本约20%。</p>
+        </div>
+      </div>
+
+      <div class="hot-item">
+        <div class="hot-date">7月5日</div>
+        <div class="hot-content">
+          <h4>AI陪伴初创公司EchoLabs完成2500万美元A轮融资</h4>
+          <div class="hot-source">来源：VentureBeat</div>
+          <p>美国AI陪伴初创公司EchoLabs宣布完成2500万美元A轮融资，由红杉资本领投。该公司主打"高情商AI伴侣"，重点攻克长期记忆和情感回应。投资机构看好AI情感陪伴在心理健康和孤独经济领域的商业前景。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============ SECTION 2: 市场全景 ============ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon icon-agg">📊</span>
+      AI陪伴出海市场概览
+    </div>
+    <div class="glass-card">
+      <div style="margin-bottom: 16px;">
+        <div style="font-size: 15px; font-weight: 600; color: #1d1d1f; margin-bottom: 8px;">📈 本周核心趋势</div>
+        <div class="keyword-cloud">
+          <span class="keyword">情绪型钩子取代功能型钩子</span>
+          <span class="keyword">KOL生态驱动</span>
+          <span class="keyword">多语言复制扩张</span>
+          <span class="keyword">UGC创作者生态</span>
+          <span class="keyword">语音交互升级</span>
+          <span class="keyword">大厂加速入局</span>
+          <span class="keyword">精细化买量</span>
+          <span class="keyword">孤独经济</span>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div class="strategy-card" style="border-left-color: #f97316; margin: 0;">
+          <h5>🎯 情绪驱动 > 功能驱动</h5>
+          <p>在AI陪伴品类中，「你感到压力/孤独吗？」比「我们有AI聊天功能」的转化效率更高。情绪即时代入正在成为主流素材策略。</p>
+        </div>
+        <div class="strategy-card" style="border-left-color: #10b981; margin: 0;">
+          <h5>🌍 多语言矩阵</h5>
+          <p>单一创意方向在40+语言中同时投放，大幅降低创意制作成本。WePlay、Weelife均采用此策略实现全球扩张。</p>
+        </div>
+        <div class="strategy-card" style="border-left-color: #8b5cf6; margin: 0;">
+          <h5>🎬 KOL生态 = 广告即内容</h5>
+          <p>头部产品通过大量KOL合作实现素材边际成本递减——每条KOL素材既是广告也是内容，形成良性循环。</p>
+        </div>
+        <div class="strategy-card" style="border-left-color: #ef4444; margin: 0;">
+          <h5>🔊 语音交互成新战场</h5>
+          <p>Character.AI推出实时语音对话、字节VoiceMate主打语音驱动——语音交互正成为AI陪伴赛道的下一个关键差异化点。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 3: WePlay 分析 ============ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon icon-star">🎮</span>
+      《WePlay》素材深度分析
+    </div>
+    <div class="glass-card">
+      <div class="product-header">
+        <div class="product-icon weplay">W</div>
+        <div>
+          <div class="product-name">WePlay</div>
+          <div class="product-tagline">派对社交游戏平台 · 元宇宙社交+AI伴侣</div>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <span class="stat-item"><span class="label">创意方向</span><span class="value">4大方向</span></span>
+        <span class="stat-item"><span class="label">核心市场</span><span class="value">法国、印度、巴西、意大利</span></span>
+        <span class="stat-item"><span class="label">素材主形式</span><span class="value">视频90%+</span></span>
+      </div>
+
+      <div style="font-size: 15px; font-weight: 600; color: #1d1d1f; margin: 16px 0 10px;">🎬 创意方向分布</div>
+      <div class="mindmap-box">
+        <span class="mm-line">🎯 WePlay 广告创意策略</span>
+        <span class="mm-line mm-indent-1">┣━━ 躲猫猫（45%）— 最大流量入口，素材寿命300-500天+</span>
+        <span class="mm-line mm-indent-1">┣━━ 谁是卧底（25%）— 社交推理，强调找内鬼</span>
+        <span class="mm-line mm-indent-1">┣━━ 在线K歌（15%）— AI功能+情感陪伴</span>
+        <span class="mm-line mm-indent-1">┗━━ 派对游戏合集（15%）— 品牌认知</span>
+      </div>
+
+      <div style="font-size: 15px; font-weight: 600; color: #1d1d1f; margin: 16px 0 10px;">🎨 素材表现形式</div>
+      <div class="insight-grid">
+        <div><span class="insight-tag blue">真人实拍 40%</span> — 信任感+代入感</div>
+        <div><span class="insight-tag green">游戏录屏 30%</span> — 功能展示</div>
+        <div><span class="insight-tag orange">动画剧情 15%</span> — 品牌调性</div>
+        <div><span class="insight-tag purple">主播分屏 10%</span> — 社交证明</div>
+        <div><span class="insight-tag pink">真人+合成 5%</span> — AI能力展示</div>
+      </div>
+
+      <div style="font-size: 15px; font-weight: 600; color: #1d1d1f; margin: 16px 0 10px;">🌍 投放市场</div>
+      <div>
+        <div style="font-size: 13px; font-weight: 600; color: #4f46e5; margin-bottom: 4px;">第一梯队（重度投放）</div>
+        <div class="market-list">
+          <span class="market-tag primary">🇫🇷 法国（关系测试打法，354K曝光）</span>
+          <span class="market-tag primary">🇮🇳 印度</span>
+          <span class="market-tag primary">🇧🇷 巴西</span>
+          <span class="market-tag primary">🇮🇹 意大利</span>
+        </div>
+      </div>
+      <div style="margin-bottom: 12px;">
+        <div style="font-size: 13px; font-weight: 600; color: #6b7280; margin-bottom: 4px;">第二梯队</div>
+        <div class="market-list">
+          <span class="market-tag secondary">🇵🇭 菲律宾</span>
+          <span class="market-tag secondary">🇹🇷 土耳其</span>
+          <span class="market-tag secondary">🇪🇸 西班牙语区</span>
+          <span class="market-tag secondary">🇩🇪 德国</span>
+          <span class="market-tag secondary">🇸🇦 阿拉伯地区</span>
+        </div>
+      </div>
+
+      <div style="font-size: 15px; font-weight: 600; color: #1d1d1f; margin: 16px 0 10px;">🔗 参考素材链接</div>
+      <div>
+        <a class="creative-link" href="https://appgrowing-global.youcloud.com/material/d562fc06b5d88de6e249f9b6d8e6d523-201" target="_blank">🇫🇷 法国 - 关系测试素材 354K曝光</a>
+        <a class="creative-link" href="https://appgrowing-global.youcloud.com/material/4565b3a2b75f52df42e3160dee4e0386-202" target="_blank">🇵🇭 菲律宾 - 躲猫猫 169K曝光</a>
+        <a class="creative-link" href="https://appgrowing-global.youcloud.com/material/c09c44e4c7e99ff23e5a8ad22005449d-201" target="_blank">🇧🇷 巴西 - 派对邀约素材</a>
+        <a class="creative-link" href="https://appgrowing-global.youcloud.com/material/d2f01bccbbfddcd2f7e17ae14ebee1a0-201" target="_blank">🇸🇦 阿拉伯 - 3D卡通品牌素材</a>
+      </div>
+
+      <div class="strategy-card" style="margin-top: 20px;">
+        <h5>💡 对Mass的参考价值</h5>
+        <ul>
+          <li><strong>「派对游戏」包装思路</strong>：WePlay以游戏为载体做社交，Mass以3D虚拟形象为载体做社交，两者核心都是降低社交门槛。可参考WePlay「躲猫猫」式的轻量化社交玩法作为素材切入点</li>
+          <li><strong>法国「关系测试」差异化打法</strong>：值得Mass在欧美市场测试类似的情感测试类素材</li>
+          <li><strong>素材生命周期管理</strong>：WePlay头部素材投放300-500天，可借鉴其长线素材策略</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 4: Weelife 分析 ============ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon icon-star">💗</span>
+      《Weelife》素材深度分析
+    </div>
+    <div class="glass-card">
+      <div class="product-header">
+        <div class="product-icon weelife">W</div>
+        <div>
+          <div class="product-name">Weelife</div>
+          <div class="product-tagline">3D虚拟Avatar社交 · AI虚拟伴侣/情感陪伴</div>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <span class="stat-item"><span class="label">核心定位</span><span class="value">3D虚拟Avatar+真人社交一体化</span></span>
+        <span class="stat-item"><span class="label">核心市场</span><span class="value">泰国、印尼、越南、菲律宾</span></span>
+      </div>
+
+      <div style="font-size: 15px; font-weight: 600; color: #1d1d1f; margin: 16px 0 10px;">🎬 创意方向矩阵</div>
+      <div class="mindmap-box">
+        <span class="mm-line">🎯 Weelife 广告创意策略</span>
+        <span class="mm-line mm-indent-1">┣━━ 捏脸换装 — 降低门槛，激发审美表达</span>
+        <span class="mm-line mm-indent-1">┣━━ 恋爱约会 — 核心转化驱动力，浪漫场景触发下载</span>
+        <span class="mm-line mm-indent-1">┣━━ 派对社交 — 群体归属感，激发「想加入」的冲动</span>
+        <span class="mm-line mm-indent-1">┣━━ 治愈陪伴 — 深夜聊天、温馨陪伴，缓解孤独感</span>
+        <span class="mm-line mm-indent-1">┗━━ 角色展示 — 审美满足+好奇驱动</span>
+      </div>
+
+      <div style="font-size: 15px; font-weight: 600; color: #1d1d1f; margin: 16px 0 10px;">🧠 情感驱动策略</div>
+      <div class="insight-grid">
+        <div class="strategy-card" style="border-left-color: #ec4899; margin: 0;">
+          <h5>💕 浪漫/心动</h5>
+          <p>情侣互动场景触发，驱动体验虚拟恋爱</p>
+        </div>
+        <div class="strategy-card" style="border-left-color: #10b981; margin: 0;">
+          <h5>🌿 治愈/陪伴</h5>
+          <p>深夜聊天、温馨陪伴场景，缓解孤独感</p>
+        </div>
+        <div class="strategy-card" style="border-left-color: #f59e0b; margin: 0;">
+          <h5>🎉 社交期待</h5>
+          <p>派对/多人互动场景，激发「想加入」的冲动</p>
+        </div>
+        <div class="strategy-card" style="border-left-color: #8b5cf6; margin: 0;">
+          <h5>✨ 审美满足</h5>
+          <p>换装/捏脸展示，满足个性化表达需求</p>
+        </div>
+      </div>
+
+      <div style="font-size: 15px; font-weight: 600; color: #1d1d1f; margin: 16px 0 10px;">🌍 各市场特点</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;">
+        <div style="background: #fafbfc; border-radius: 12px; padding: 14px;">
+          <div style="font-weight: 600; color: #4f46e5;">🇹🇭 泰国</div>
+          <div style="font-size: 13px; color: #6b7280; margin-top: 4px;">素材最多，动漫CG剧情+角色换装展示，文案偏「有趣、免费、社交」</div>
+        </div>
+        <div style="background: #fafbfc; border-radius: 12px; padding: 14px;">
+          <div style="font-weight: 600; color: #059669;">🇮🇩 印尼</div>
+          <div style="font-size: 13px; color: #6b7280; margin-top: 4px;">强调「真人朋友」和「本地社交」，真人出镜比例高</div>
+        </div>
+        <div style="background: #fafbfc; border-radius: 12px; padding: 14px;">
+          <div style="font-weight: 600; color: #ea580c;">🇻🇳 越南</div>
+          <div style="font-size: 13px; color: #6b7280; margin-top: 4px;">老玩家召回+换装派对引流，行为驱动型文案</div>
+        </div>
+        <div style="background: #fafbfc; border-radius: 12px; padding: 14px;">
+          <div style="font-weight: 600; color: #db2777;">🇵🇭 菲律宾</div>
+          <div style="font-size: 13px; color: #6b7280; margin-top: 4px;">「100%真实朋友」承诺+VIP礼物激励，素材少但曝光高</div>
+        </div>
+      </div>
+
+      <div style="font-size: 15px; font-weight: 600; color: #1d1d1f; margin: 16px 0 10px;">🔗 参考素材链接</div>
+      <div>
+        <a class="creative-link" href="https://appgrowing-global.youcloud.com/material/68c1788092a6807cdc586aac7f11dc76-202" target="_blank">🇵🇹 葡萄牙语 - 曝光90.6K 投放4天</a>
+        <a class="creative-link" href="https://appgrowing-global.youcloud.com/material/7d29c06500461249c3d270d65519d86a-202" target="_blank">🇫🇷 法语 - 曝光68.8K 投放4天</a>
+        <a class="creative-link" href="https://appgrowing-global.youcloud.com/material/85d33f3de9aece34a36773f0807e2979-202" target="_blank">🇮🇩 印尼 - 社交派对素材 16.5K曝光</a>
+        <a class="creative-link" href="https://appgrowing-global.youcloud.com/material/7fecff5b9924829772ec8a6af654a0c4-202" target="_blank">🇹🇭 泰国 - 角色展示素材 11.5K曝光</a>
+      </div>
+
+      <div class="strategy-card" style="margin-top: 20px;">
+        <h5>💡 对Mass的参考价值</h5>
+        <ul>
+          <li><strong>情感杠杆四重奏</strong>（浪漫→社交→审美→权益）的素材框架值得Mass借鉴，特别是东南亚市场的本地化情感诉求</li>
+          <li><strong>情绪型钩子效果突出</strong>：「你感到压力/孤独吗？」比功能展示转化更高——这一发现可直接应用于Mass的素材测试</li>
+          <li>Weelife走「3D虚拟Avatar+真人社交」路线，与Mass定位接近，其素材策略有直接参考意义</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 5: Mass 投放策略建议 ============ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon icon-mass">🚀</span>
+      《Mass》投放策略建议 <span class="own-product-badge">YOUR PRODUCT</span>
+    </div>
+
+    <!-- 现状盘点 -->
+    <div class="glass-card">
+      <div style="font-size: 17px; font-weight: 700; color: #1d1d1f; margin-bottom: 16px;">📊 Mass 素材现状盘点</div>
+      
+      <div class="insight-grid">
+        <div style="background: #fafbfc; border-radius: 12px; padding: 16px;">
+          <div style="font-size: 13px; color: #9ca3af; margin-bottom: 4px;">素材矩阵</div>
+          <div style="font-weight: 600; color: #1d1d1f;">4大方向</div>
+          <div style="font-size: 13px; color: #6b7280; margin-top: 4px;">引流款·转化款·信任款·陪伴款</div>
+        </div>
+        <div style="background: #fafbfc; border-radius: 12px; padding: 16px;">
+          <div style="font-size: 13px; color: #9ca3af; margin-bottom: 4px;">核心市场</div>
+          <div style="font-weight: 600; color: #1d1d1f;">印尼·菲律宾·泰国</div>
+          <div style="font-size: 13px; color: #6b7280; margin-top: 4px;">第二梯队：韩国·越南·台湾·英语市场</div>
+        </div>
+        <div style="background: #fafbfc; border-radius: 12px; padding: 16px;">
+          <div style="font-size: 13px; color: #9ca3af; margin-bottom: 4px;">素材复用能力</div>
+          <div style="font-weight: 600; color: #1d1d1f;">极强 💪</div>
+          <div style="font-size: 13px; color: #6b7280; margin-top: 4px;">单素材投放800天+，关联82条广告创意</div>
+        </div>
+        <div style="background: #fafbfc; border-radius: 12px; padding: 16px;">
+          <div style="font-size: 13px; color: #9ca3af; margin-bottom: 4px;">促销节点能力</div>
+          <div style="font-weight: 600; color: #1d1d1f;">效果惊人 🔥</div>
+          <div style="font-size: 13px; color: #6b7280; margin-top: 4px;">促销素材5天达百万级曝光</div>
+        </div>
+      </div>
+
+      <div style="font-size: 15px; font-weight: 600; color: #1d1d1f; margin: 16px 0 10px;">🔗 Mass 高表现素材（可复用/裂变方向参考）</div>
+      <div>
+        <a class="creative-link" href="https://appgrowing-global.youcloud.com/material/df1cd57dc93c39a7e02d5c8281ac085e-201" target="_blank">🔥 1.6M曝光 - 投放872天 关联82条广告</a>
+        <a class="creative-link" href="https://appgrowing-global.youcloud.com/material/f200356c6f8d48d22af1d5fd644c898d-102" target="_blank">🔥 1.2M曝光 - 菲律宾互动型素材</a>
+        <a class="creative-link" href="https://appgrowing-global.youcloud.com/material/c09c8c553dc1a5683c401a6c21059b9c-102" target="_blank">🔥 1.49M曝光 - 促销权益型 投放5天</a>
+        <a class="creative-link" href="https://appgrowing-global.youcloud.com/material/6d9637c8c571f5d3f88f99ccc831d4d9-202" target="_blank">🇰🇷 韩语KOL素材 - 曝光455K 投放4天</a>
+        <a class="creative-link" href="https://appgrowing-global.youcloud.com/material/290bf448c1802a4cb9c293954f56e5bb-201" target="_blank">🇹🇭 泰国 - 「遇见特别的人」素材</a>
+      </div>
+    </div>
+
+    <!-- 策略建议 -->
+    <div class="glass-card">
+      <div style="font-size: 17px; font-weight: 700; color: #1d1d1f; margin-bottom: 16px;">🎯 Mass 投放策略建议</div>
+
+      <div class="highlight-box">
+        <div class="hl-title">📌 本周行业变化对Mass的影响</div>
+        <p>字节VoiceMate入局 + Character.AI语音功能上线，AI陪伴赛道竞争加剧。但Q2数据显示头部App增速放缓，说明市场正在从「跑马圈地」转向「精细化运营」——这对Mass来说是机会，拼产品力和素材精细化的时候到了。</p>
+      </div>
+
+      <div class="strategy-card">
+        <h5>1. 加大「情绪型钩子」素材占比 🎯</h5>
+        <p>本周趋势明确显示情绪型素材转化优于功能展示。建议Mass在现有素材矩阵中，将情绪型素材（孤独感、社交渴望、陪伴需求）的投放占比从当前水平提升至40%以上，与功能展示类素材做A/B测试。</p>
+        <div style="margin-top: 8px; font-size: 13px; color: #6b7280;">
+          <strong>建议测试方向：</strong><br>
+          ▸ 「一个人在家无聊吗？」 → 展示派对社交场景<br>
+          ▸ 「想变得更好看吗？」 → 捏脸/换装展示<br>
+          ▸ 「没人陪你聊天吗？」 → AI角色对话展示
+        </div>
+      </div>
+
+      <div class="strategy-card" style="border-left-color: #10b981;">
+        <h5>2. 拓展拉美市场第二增长曲线 🌎</h5>
+        <p>Weelife近期葡萄牙语素材（曝光90.6K，投放仅4天）表现亮眼，验证了拉美市场的潜力。Mass当前主力在东南亚，建议小规模测试巴西、墨西哥等拉美市场，用印尼的成功素材做本地化适配，低风险快速验证。</p>
+        <div style="margin-top: 8px; font-size: 13px; color: #6b7280;">
+          <strong>切入建议：</strong>先用促销权益型素材（已验证5天百万曝光模式）在巴西做冷启动测试
+        </div>
+      </div>
+
+      <div class="strategy-card" style="border-left-color: #f59e0b;">
+        <h5>3. KOL生态升级：从合作到共创 🎬</h5>
+        <p>Mass已有KOL素材基础（韩语KOL素材曝光455K），建议将KOL合作从「单条素材制作」升级为「创作者生态」。可以参考WePlay UGC生态（创作者贡献40%内容）的思路，在东南亚市场培养本地KOL矩阵，实现「广告即内容」的规模化效应。</p>
+        <div style="margin-top: 8px; font-size: 13px; color: #6b7280;">
+          <strong>优先级建议：</strong>菲律宾 > 印尼 > 泰国（按现有素材表现排序）
+        </div>
+      </div>
+
+      <div class="strategy-card" style="border-left-color: #ef4444;">
+        <h5>4. 准备语音交互的素材储备 🔊</h5>
+        <p>Character.AI语音对话+字节VoiceMate已明确信号——语音交互是AI陪伴的下一个战场。建议Mass提前储备语音交互场景的素材（如「和AI角色打电话」「语音聊天」等），一旦产品上线语音功能即可快速铺量，抢占用户认知。</p>
+        <div style="margin-top: 8px; font-size: 13px; color: #6b7280;">
+          <strong>素材方向：</strong>真人模拟语音通话的UI录屏 + 情感对话字幕
+        </div>
+      </div>
+
+      <div class="strategy-card" style="border-left-color: #059669;">
+        <h5>5. 优化素材生命周期管理 ⏳</h5>
+        <p>Mass已有单素材投放800天+的超强复用能力，结合本周「精细化运营」趋势，建议建立素材分级体系：</p>
+        <table class="data-table">
+          <tr><th>等级</th><th>特征</th><th>策略</th></tr>
+          <tr><td>S级</td><td>曝光>1M，投放>1年</td><td>裂变多创意版本，延长生命周期</td></tr>
+          <tr><td>A级</td><td>曝光100K-1M</td><td>多语言本地化复制，扩大投放面</td></tr>
+          <tr><td>B级</td><td>曝光10K-100K</td><td>A/B测试优化钩子和CTA</td></tr>
+          <tr><td>C级</td><td>曝光<10K</td><td>快速淘汰，释放预算</td></tr>
+        </table>
+      </div>
+
+      <div class="strategy-card" style="border-left-color: #8b5cf6;">
+        <h5>6. 促销节点日历化 📅</h5>
+        <p>Mass促销素材5天达百万曝光的效果验证了节点引爆的威力。建议制定Q3促销日历：</p>
+        <div style="margin-top: 8px; font-size: 13px; color: #6b7280;">
+          ▸ 东南亚电商大促日（7-8月）→ 联合促销素材<br>
+          ▸ 开学季（8-9月）→ 年轻用户定向素材<br>
+          ▸ 中秋/国庆（9-10月）→ 陪伴主题情感素材<br>
+          ▸ 双11/黑五（11月）→ 年度最大折扣引爆
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 6: 整体策略 ============ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon icon-bulb">💡</span>
+      AI陪伴赛道整体策略参考
+    </div>
+    <div class="glass-card">
+      <p style="font-size: 14px; color: #6b7280; margin-bottom: 16px;">以下为行业整体趋势判断，可作为Mass产品规划和素材策略的外部参考：</p>
+
+      <div class="strategy-card" style="border-left-color: #6366f1;">
+        <h5>1. 语音交互是下一个必争之地</h5>
+        <p>Character.AI语音对话+字节VoiceMate双重验证了语音交互趋势。建议所有AI陪伴产品在6个月内完成语音交互能力的素材化包装，提前占位。</p>
+      </div>
+      <div class="strategy-card" style="border-left-color: #ef4444;">
+        <h5>2. 警惕大厂入局带来的买量成本上升</h5>
+        <p>字节跳动入局意味著AI陪伴赛道的买量竞争将进一步加剧。建议在Q3完成核心市场的素材矩阵储备，建立本地化素材优势壁垒。</p>
+      </div>
+      <div class="strategy-card" style="border-left-color: #059669;">
+        <h5>3. 从「铺量」转向「精细化」</h5>
+        <p>Q2数据显示头部App增速放缓，行业进入留存和变现阶段。建议优化素材的LTV导向，针对不同用户生命周期设计差异化素材。</p>
+      </div>
+      <div class="strategy-card" style="border-left-color: #d97706;">
+        <h5>4. UGC+KOL双轮驱动</h5>
+        <p>WePlay UGC生态+行业KOL生态均验证了「广告即内容」的效率。建议构建「UGC降低内容成本+KOL提升转化效率」的双引擎素材策略。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <div class="divider"></div>
+  <div class="footer">
+    <p>数据来源：AppGrowing Global 广告素材分析 · 行业媒体综合整理</p>
+    <p style="margin-top: 4px;">报告生成：2026年7月6日 · 由 Hermes Agent 自动生成</p>
+    <p style="margin-top: 8px;">
+      <a href="https://appgrowing-global.youcloud.com/" target="_blank">🔍 前往 AppGrowing Global 查看完整素材库</a>
+    </p>
+    <p style="margin-top: 6px; font-size: 11px;">点击素材链接可直接跳转至 AppGrowing Global 素材详情页</p>
+  </div>
+
+</div>
+</body>
+</html>
